@@ -3,7 +3,7 @@
 <meta name="robots" content="noindex">
 <meta name="description" content="Score tracker for card and board game nights.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Scorekeeper"><meta name="theme-color" content="#187977">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Scorekeeper"><meta name="theme-color" content="#0e2d20">
 <title>Game night scorekeeper</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
@@ -18,6 +18,7 @@ body{--g:#4a5a60;--b:#8fb5ad;--sun:light-dark(#f2cf9b,#d9b27c);--on:#2b2a24;--st
 --card:light-dark(color-mix(in oklab,var(--b) 5%,#fff),color-mix(in oklab,var(--g) 20%,#1b2225));--key:light-dark(color-mix(in oklab,var(--b) 20%,#fff),color-mix(in oklab,var(--g) 34%,#232b2e));
 --line:light-dark(color-mix(in oklab,var(--b) 42%,#fff),color-mix(in oklab,var(--g) 40%,#465256));--ink:light-dark(color-mix(in oklab,var(--g) 28%,#14191c),#e8eeec);--soft:light-dark(color-mix(in oklab,var(--g) 30%,#434c50),#b9c5c4);
 --red:light-dark(color-mix(in oklab,var(--g) 88%,#000),color-mix(in oklab,var(--g) 42%,#fff));--track:color-mix(in oklab,var(--on) 24%,var(--sun))}
+body[data-g=home]{--g:#0e2d20;--table:light-dark(#fbf9f7,#0e2d20);--deep:light-dark(#ece7df,#081d14);--card:light-dark(#fff,#1a4030);--key:light-dark(#f3efe8,#245040);--line:light-dark(#e2dcd2,#356351);--ink:light-dark(#0e2d20,#fbf9f7);--soft:light-dark(#4b6257,#bccdc4);--red:light-dark(#0e2d20,#d6ee8d);--sun:#b0eb00;--on:#0e2d20}
 body[data-g=flip7]{--g:#187977;--b:#4fc0ba;--sun:light-dark(#f8d868,#e3c04f);--on:#25235c;--st:linear-gradient(90deg,#f08a3c 20%,#5b8bd6 20% 40%,#f3cf3f 40% 60%,#e2476a 60% 80%,#a9c43c 80%)}
 body[data-g=fivecrowns]{--g:#5b2f8c;--b:#9d78c9;--sun:light-dark(#f3c95f,#dbab41);--on:#2c1748;--st:linear-gradient(90deg,#2f9a4f 20%,#d6404a 20% 40%,#2b2b33 40% 60%,#f0b93a 60% 80%,#3f7fd0 80%)}
 body[data-g=skipbo]{--g:#1f5796;--b:#e3cf9c;--sun:light-dark(#c9403b,#c24641);--on:#fff;--st:linear-gradient(#d8443f 34%,#f5eedc 34% 50%,#d8443f 50% 84%,#f5eedc 84%)}
@@ -53,7 +54,7 @@ html:has(dialog[open]){overflow:hidden}
 @media(max-width:600px){main{padding:12px 12px calc(110px + env(safe-area-inset-bottom,0px))}.panel{padding:16px}#bar{margin-bottom:10px}.playing #bar{display:none}}
 </style></head><body>
 <style>
-#intro{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 44%,#28676b,#123238 72%);color:#fff;display:grid;place-content:center;justify-items:center;gap:26px;overflow:hidden;cursor:pointer;transition:opacity .5s;--d:min(88vw,60vh,500px)}
+#intro{position:fixed;inset:0;z-index:50;background:#0e2d20;color:#fbf9f7;display:grid;place-content:center;justify-items:center;gap:26px;overflow:hidden;cursor:pointer;transition:opacity .5s;--d:min(88vw,60vh,500px)}
 #wheel{position:relative;width:var(--d);height:var(--d);transition:transform .55s ease-in}
 #wheel h1{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:calc(var(--d)*.075);animation:pop .7s 1s both cubic-bezier(.3,1.5,.5,1)}
 .spin,.spin i,.spin b{position:absolute;inset:0;display:block}
@@ -62,7 +63,7 @@ html:has(dialog[open]){overflow:hidden}
 .spin .un{animation:undeal 1.9s both cubic-bezier(.2,.75,.25,1)}.spin .un b{animation:turn 16s linear infinite reverse}
 .spin img{width:100%;height:100%;display:block;border-radius:11%;box-shadow:0 5px 14px #0006}
 #intro.out{opacity:0;pointer-events:none}#intro.out #wheel{transform:scale(1.7) rotate(25deg)}
-#go{background:#f8d868;color:#25235c;font-size:19px;padding:12px 34px;min-height:54px;animation:pop .6s 1.5s both}
+#go{background:#b0eb00;color:#0e2d20;font-size:19px;padding:12px 34px;min-height:54px;animation:pop .6s 1.5s both}
 @keyframes deal{from{transform:rotate(-540deg) scale(.05)}to{transform:none}}
 @keyframes undeal{from{transform:rotate(540deg)}to{transform:none}}
 @keyframes turn{to{transform:rotate(360deg)}}@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
