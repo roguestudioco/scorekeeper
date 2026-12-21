@@ -73,12 +73,12 @@ html:has(dialog[open]){overflow:hidden}
 <div id="bar"><button id="share" data-a="link" aria-label="Share this app" title="Share"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.500 7 12 2.500 16.500 7M8 11H5v10h14V11h-3"/></svg></button><div id="modes" role="group" aria-label="Color mode"><button data-a="look" data-v="">Auto</button><button data-a="look" data-v="light">Light</button><button data-a="look" data-v="dark">Dark</button></div></div>
 
 <style>
-#home>header{margin-bottom:18px}#home>header p{opacity:.9;margin-top:6px}
+#home>header{margin:6px 0 20px;text-align:center}#home h1{font-size:clamp(25px,8.2vw,54px)}
 #deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-bottom:22px}
 #deck button{padding:6px 6px 0;display:grid;grid-template-rows:1fr auto;border-radius:16px;background:var(--card);color:var(--ink);box-shadow:0 4px 0 var(--deep);transition:transform .15s}
 #deck svg,#deck img{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:9%;font-family:"Lilita One",Impact,sans-serif}
 #deck span{font-size:15px;line-height:1.1;padding:9px 4px 10px}
-#deck [aria-pressed=true]{background:var(--sun);color:var(--on);outline:4px solid var(--sun);transform:translateY(-4px)}
+#deck button:active,#deck button:focus-visible{transform:translateY(-3px)}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:16px;align-items:start}
 .stack{display:grid;gap:14px}
 .chip{display:inline-flex;align-items:center;gap:8px;padding:4px 14px 4px 5px;border-radius:99px}
@@ -87,31 +87,16 @@ html:has(dialog[open]){overflow:hidden}
 .rules{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .list button{display:flex;width:100%;text-align:left;gap:12px;align-items:center;justify-content:space-between;margin-top:8px}
 .list small{display:block;font-weight:400;color:var(--soft);font-size:13px}
-@media(max-width:600px){#home>header{margin-bottom:14px}#deck{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}#deck button{border-radius:13px;padding:5px 5px 0}#deck span{font-size:13px;padding:7px 1px 8px}#deck [aria-pressed=true]{transform:none;outline-width:3px}}
+@media(max-width:600px){#home>header{margin-bottom:14px}#deck{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}#deck button{border-radius:13px;padding:5px 5px 0}#deck span{font-size:13px;padding:7px 1px 8px}}
 </style>
 <section id="home">
-<header><h1>Who’s keeping score?</h1><p>Pick a game, add your players, deal.</p></header>
+<header><h1>WHAT’S YOUR DEAL?</h1></header>
 <div id="deck"></div>
-<div class="two">
- <div class="panel stack">
-  <h2 id="setTitle"></h2><p class="soft" id="note"></p>
-  <label id="cnl" hidden>Game name<input id="cname" maxlength="22" placeholder="Farkle, Dominoes, Rook…"></label>
-  <form id="addf" class="row" style="flex-wrap:nowrap"><input id="pname" maxlength="14" placeholder="Name or initials" aria-label="Player name or initials" autocomplete="off" autocapitalize="words"><button>Add</button></form>
-  <div id="seats" class="row"></div>
-  <div id="known" class="row"></div>
-  <div class="rules">
-   <label>Winner has<select id="low"><option value="0">High score</option><option value="1">Low score</option></select></label>
-   <label>Game ends at<select id="end"><option value="points">Point goal</option><option value="rounds">Set rounds</option><option value="none">When we say so</option></select></label>
-   <label id="goall"><span id="goalt">Points</span><input id="goal" type="number" inputmode="numeric" min="1"></label>
-  </div>
-  <button class="go" data-a="start" id="start">Start game</button>
- </div>
- <div class="panel stack" id="book"><div><h2 id="bookt">Your record book starts here</h2><p id="empty" style="margin-top:8px">Finish a game and the wins, final scores and regular players all show up here for next time.</p></div>
+<div class="panel stack" id="book"><div><h2 id="bookt">Your record book starts here</h2><p id="empty" style="margin-top:8px">Finish a game and the wins, final scores and regular players all show up here for next time.</p></div>
   <div class="list" id="openp"><h3>Pick up where you left off</h3><div id="open"></div></div>
   <div id="winp"><h3>House standings</h3><div id="wins"></div></div>
   <div class="list" id="pastp"><h3>Past games</h3><div id="past"></div></div>
  </div>
-</div>
 </section>
 
 <style>
@@ -174,6 +159,34 @@ dialog{overscroll-behavior:contain}.first{width:100%;margin-top:10px;border:2px 
 </style>
 <p id="stat" role="status"></p>
 </main>
+<style>
+#setup{padding:0;overflow:hidden auto}
+#shead{background:var(--g);color:#fff;padding:16px 16px 24px;position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
+#shead::after{content:"";position:absolute;inset:auto 0 0;height:8px;background:var(--st)}
+#shead button{align-self:start;background:#0000003d;color:#fff}#shead h2{font-size:30px}
+#spic>*{display:block;width:76px;height:auto;aspect-ratio:1;border-radius:9%;font-family:"Lilita One",Impact,sans-serif}
+#sbody{padding:16px 16px 0}#sbody h3{margin-bottom:-4px}
+#sbody summary{cursor:pointer;min-height:44px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:600}#sbody summary::-webkit-details-marker{display:none}#sbody summary b{color:var(--red);flex:none}
+#sfoot{position:sticky;bottom:0;background:var(--card);padding:12px 16px calc(16px + env(safe-area-inset-bottom,0px))}#sfoot .go{width:100%}
+</style>
+<dialog id="setup" aria-labelledby="setTitle">
+<div id="shead"><div id="spic"></div><h2 id="setTitle"></h2><button data-a="closeset">Close</button></div>
+<div id="sbody" class="stack">
+ <p class="soft" id="note"></p>
+ <label id="cnl" hidden>Game name<input id="cname" maxlength="22" placeholder="Farkle, Dominoes, Rook…"></label>
+ <h3>Who’s playing?</h3>
+ <form id="addf" class="row" style="flex-wrap:nowrap"><input id="pname" maxlength="14" placeholder="Name or initials" aria-label="Player name or initials" autocomplete="off" autocapitalize="words"><button>Add</button></form>
+ <div id="seats" class="row"></div>
+ <div id="known" class="row"></div>
+ <details id="ruleset"><summary><span id="rsum"></span><b>Change</b></summary><div class="rules">
+  <label>Winner has<select id="low"><option value="0">High score</option><option value="1">Low score</option></select></label>
+  <label>Game ends at<select id="end"><option value="points">Point goal</option><option value="rounds">Set rounds</option><option value="none">When we say so</option></select></label>
+  <label id="goall"><span id="goalt">Points</span><input id="goal" type="number" inputmode="numeric" min="1"></label>
+ </div></details>
+ <p class="err" id="serr" role="alert" hidden style="margin:0"></p>
+</div>
+<div id="sfoot"><button class="go" data-a="start" id="start">Start game</button></div>
+</dialog>
 <dialog id="ent" aria-label="Score a round"></dialog>
 <dialog id="opt" aria-label="Game options"></dialog>
 <div id="toast" role="status" hidden></div>
@@ -241,17 +254,19 @@ function deck(){const c={};byNew().forEach(g=>{if(g.k==='custom')c[g.name.toLowe
 const card=()=>deck().find(x=>x.k===ui.pick)||PRE[0];
 function rulesFor(){const c=card(),l=byNew().find(g=>c.k.startsWith('c:')?g.k==='custom'&&g.name.toLowerCase()===c.k.slice(2):g.k===c.k&&c.k!=='custom')||c;
  $('low').value=l.low?1:0;$('end').value=l.end;$('goal').value=l.goal||'';goalUI()}
-function goalUI(){const e=$('end').value;$('goall').hidden=e==='none';$('goalt').textContent=e==='rounds'?'Rounds':'Points'}
+const say=m=>{if(!$('setup').open)return toast(m);$('serr').textContent=m;$('serr').hidden=!m;if(m)$('serr').scrollIntoView({block:'nearest'})};
+function goalUI(){const e=$('end').value;$('goall').hidden=e==='none';$('goalt').textContent=e==='rounds'?'Rounds':'Points';
+ const lo=+$('low').value,g=$('goal').value||'…';$('rsum').textContent=(e==='rounds'?`${g} ${card().help==='nine'?'holes':'rounds'}, `:e==='points'?(lo?`Ends at ${g}, `:`First to ${g}, `):'Ends when you say so, ')+(lo?'low score wins':'high score wins')}
 function home(){
  const c=card();
- $('deck').innerHTML=deck().map(d=>`<button data-a="pick" data-v="${esc(d.k)}" aria-pressed="${d.k===c.k}" style="--c:${d.c}">${art(d)}<span>${esc(d.n)}</span></button>`).join('');
- $('setTitle').textContent=c.n;$('note').textContent=c.t;$('cnl').hidden=c.k!=='custom';
+ $('deck').innerHTML=deck().map(d=>`<button data-a="pick" data-v="${esc(d.k)}" aria-haspopup="dialog" style="--c:${d.c}">${art(d)}<span>${esc(d.n)}</span></button>`).join('');
+ $('setTitle').textContent=c.n;$('spic').innerHTML=art(c);$('note').textContent=c.t;$('cnl').hidden=c.k!=='custom';
  $('seats').innerHTML=ui.names.map((n,i)=>`<button class="chip" data-a="unseat" data-v="${i}" aria-label="Remove ${esc(n)}">${av(n,i)}${esc(n)} ×</button>`).join('')||'<p class="soft">Add at least two, in the order you’re sitting. The first one goes first.</p>';
  const seen={},wins={};
  byNew().forEach(g=>{const r=result(g);g.players.forEach(p=>{const k=p.n.toLowerCase();seen[k]??=p.n;if(r.over){const w=wins[k]??={n:p.n,g:0,w:0};w.g++;if(r.w.some(x=>x.id===p.id))w.w++}})});
  const free=Object.values(seen).filter(n=>!ui.names.some(m=>m.toLowerCase()===n.toLowerCase())).slice(0,12);
  $('known').innerHTML=free.map(n=>`<button class="add" data-a="seat" data-v="${esc(n)}">+ ${esc(n)}</button>`).join('');
- $('start').disabled=ui.names.length<2;
+ 
  const all=byNew(),op=all.filter(g=>!result(g).over),pa=all.filter(g=>result(g).over);
  const li=(g,s)=>`<button data-a="open" data-v="${esc(g.id)}"><span>${esc(g.name)}<small>${esc(s)}</small></span><small>${day(g.at)}</small></button>`;
  $('open').innerHTML=op.map(g=>li(g,`Round ${g.rounds.length+1}: ${and(g.players.map(p=>p.n))}`)).join('');$('openp').hidden=!op.length;
@@ -361,18 +376,20 @@ function opts(){const g=games[ui.gid];$('opt').innerHTML=`<form id="optf" class=
  <label>Add a late arrival (starts at 0)<input id="n-new" maxlength="14" placeholder="Name or initials"></label>
  ${g.end!=='none'?`<label>${g.end==='rounds'?'Rounds':'Point goal'}<input id="n-goal" type="number" min="1" required value="${g.goal}"></label>`:''}
  <button class="go">Save changes</button><div class="foot" style="margin:0">${g.rounds.length&&!result(g).over?'<button type="button" data-a="finish">End game now</button>':'<span></span>'}<button type="button" data-a="delgame">Delete game</button></div></form>`;$('opt').showModal()}
-function start(names,r){const g={id:uid(),...r,players:names.map((n,i)=>({id:'p'+i,n})),rounds:[],made:Date.now()};ui.gid=g.id;ent=null;save(g);scrollTo(0,0)}
-function seat(n){n=n.trim();if(!n)return;if(ui.names.some(m=>m.toLowerCase()===n.toLowerCase()))return toast(n+' is already playing');if(ui.names.length>=18)return toast('18 players is the limit');ui.names.push(n)}
+function start(names,r){const g={id:uid(),...r,players:names.map((n,i)=>({id:'p'+i,n})),rounds:[],made:Date.now()};ui.gid=g.id;ent=null;$('setup').close();save(g);scrollTo(0,0)}
+function seat(n){n=n.trim();if(!n)return;$('serr').hidden=true;if(ui.names.some(m=>m.toLowerCase()===n.toLowerCase()))return say(n+' is already playing');if(ui.names.length>=18)return say('18 players is the limit');ui.names.push(n)}
 
 const A={
- pick(v){ui.pick=v;render();rulesFor();if(innerWidth<=600)$('setTitle').parentNode.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});if(v==='custom')$('cname').focus({preventScroll:true})},
+ pick(v){ui.pick=v;$('serr').hidden=true;$('ruleset').open=v==='custom';$('setup').showModal();render();rulesFor();$('setup').scrollTop=0;if(v==='custom')$('cname').focus()},
+ closeset(){$('setup').close()},
  async link(){if(navigator.share){try{return await navigator.share({title:'Game night scorekeeper',url:LINK})}catch(e){if(e.name==='AbortError')return}}try{await navigator.clipboard.writeText(LINK);toast('Link copied. Paste it in a text.')}catch{toast(LINK.replace('https://',''))}},
  unseat(v){ui.names.splice(+v,1);home()},seat(v){seat(v);home()},
  start(){if($('pname').value.trim()){seat($('pname').value);$('pname').value=''}
   const c=card(),end=$('end').value,goal=parseInt($('goal').value,10),name=c.k==='custom'?$('cname').value.trim():c.n;
-  if(!name){toast('Give your game a name');return $('cname').focus()}
-  if(end!=='none'&&!(goal>0)){toast('Set a goal above zero');return $('goal').focus()}
+  if(!name){say('Give your game a name');return $('cname').focus()}
+  if(end!=='none'&&!(goal>0)){$('ruleset').open=true;say('Set a goal above zero');return $('goal').focus()}
   $('cname').value='';if(c===NEW||c.k.startsWith('c:'))ui.pick='c:'+name.toLowerCase();
+  if(ui.names.length<2)return say('Add at least two players');
   start(ui.names,{k:c.k.startsWith('c:')?'custom':c.k,name,low:+$('low').value,end,goal:end==='none'?0:goal,help:c.help||''})},
  open(v){ui.gid=v;keep();render();scrollTo(0,0)},home(){ui.gid=null;keep();render();rulesFor();scrollTo(0,0)},
  enter(){openEnt(null)},fix(v,e){openEnt(+v,e.dataset.p)},opts,
@@ -405,11 +422,13 @@ $('ent').addEventListener('keydown',e=>{if(!ent||e.ctrlKey||e.metaKey)return;con
  if(ent.mode==='pad'&&(/^[0-9-]$/.test(k)||k==='Backspace')){e.preventDefault();A.key(k==='Backspace'?'<':k)}
  else if(k==='Enter'&&(ent.mode==='pad'&&!/^(close|delround|turn|mode|saveround)$/.test(document.activeElement?.dataset?.a||''))){e.preventDefault();ent.edit!=null?saveRound():A.next()}});
 $('addf').addEventListener('submit',e=>{e.preventDefault();seat($('pname').value);$('pname').value='';home();$('pname').focus()});
-$('end').addEventListener('change',()=>{goalUI();$('goal').value=$('end').value==='rounds'?10:100});
+$('end').addEventListener('change',()=>{$('goal').value=$('end').value==='rounds'?10:100;goalUI()});
+$('low').addEventListener('change',goalUI);$('goal').addEventListener('input',goalUI);
+$('setup').addEventListener('close',()=>{$('serr').hidden=true;render()});
 document.addEventListener('submit',e=>{if(e.target.id!=='optf')return;e.preventDefault();const g=games[ui.gid];
  g.players.forEach(p=>p.n=$('n-'+p.id).value.trim()||p.n);const nw=$('n-new').value.trim();if(nw)g.players.push({id:'p'+uid(),n:nw});
  const gl=parseInt($('n-goal')?.value,10);if(gl>0)g.goal=gl;$('opt').close();save(g)});
-function render(){for(const g of Object.values(games))if(g.help==='cham')g.k='chameleon';/* early versions saved these as custom */const on=!!games[ui.gid],tk=on?games[ui.gid].k:card().k;document.body.dataset.g=PIC.includes(tk)?tk:'custom';document.body.classList.toggle('playing',on);$('home').hidden=on;$('game').hidden=!on;if(on)board();else home();tools()}
+function render(){for(const g of Object.values(games))if(g.help==='cham')g.k='chameleon';/* early versions saved these as custom */const on=!!games[ui.gid],tk=on?games[ui.gid].k:$('setup').open?card().k:'home';document.body.dataset.g=tk==='home'?tk:PIC.includes(tk)?tk:'custom';document.body.classList.toggle('playing',on);$('home').hidden=on;$('game').hidden=!on;if(on)board();else home();tools()}
 /* welcome: opens the app by itself after a few seconds; skipped when returning to a game */
 function intro(){const el=$('intro'),m=document.querySelector('main');if(!el)return;if(games[ui.gid]){el.remove();return}
  m.inert=true;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let t;
