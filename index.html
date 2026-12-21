@@ -9,7 +9,6 @@
 <style>
 @font-face{font-family:"Lilita One";src:url(fonts/lilita.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
-@media(display-mode:standalone){#keep{display:none}}
 :root{color-scheme:light dark;--table:light-dark(#dce6e3,#172123);--deep:light-dark(#c6d5d1,#101819);--card:light-dark(#f9fbfa,#223033);--ink:light-dark(#26363a,#dbe5e2);--soft:light-dark(#566a6d,#9db0ae);--line:light-dark(#d2deda,#38494c);--sun:light-dark(#f2cf9b,#d9b27c);--track:light-dark(#dcb47a,#b98f57);--on:#2b2a24;--red:light-dark(#2b6b70,#8cc5c4);--key:light-dark(#e7eeec,#2d3d40)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 :root:root[data-mode=light]{color-scheme:light}:root:root[data-mode=dark]{color-scheme:dark}
@@ -47,12 +46,31 @@ label{font-weight:600;font-size:14px;display:grid;gap:5px}
 .av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;color:#fff;flex:none}
 .scroll{overflow-x:auto}.soft{color:var(--soft);font-size:14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-#modes{display:flex;width:max-content;margin:0 0 16px auto;background:var(--deep);border-radius:14px;padding:3px}#modes button{background:none;padding:6px 14px;font-size:14px}#modes [aria-pressed=true]{background:var(--card)}
+#bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}#share{width:48px;height:48px;padding:0;display:grid;place-items:center;background:var(--deep);border-radius:14px}
+#modes{display:flex;width:max-content;background:var(--deep);border-radius:14px;padding:3px}#modes button{background:none;padding:6px 14px;font-size:14px}#modes [aria-pressed=true]{background:var(--card)}
 button{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html:has(dialog[open]){overflow:hidden}
-@media(max-width:600px){main{padding:12px 12px calc(110px + env(safe-area-inset-bottom,0px))}.panel{padding:16px}#modes{margin-bottom:10px}.playing #modes{display:none}}
-</style></head><body><main>
-<div id="modes" role="group" aria-label="Color mode"><button data-a="look" data-v="">Auto</button><button data-a="look" data-v="light">Light</button><button data-a="look" data-v="dark">Dark</button></div>
+@media(max-width:600px){main{padding:12px 12px calc(110px + env(safe-area-inset-bottom,0px))}.panel{padding:16px}#bar{margin-bottom:10px}.playing #bar{display:none}}
+</style></head><body>
+<style>
+#intro{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 44%,#28676b,#123238 72%);color:#fff;display:grid;place-content:center;justify-items:center;gap:26px;overflow:hidden;cursor:pointer;transition:opacity .5s;--d:min(88vw,60vh,500px)}
+#wheel{position:relative;width:var(--d);height:var(--d);transition:transform .55s ease-in}
+#wheel h1{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:calc(var(--d)*.075);animation:pop .7s 1s both cubic-bezier(.3,1.5,.5,1)}
+.spin,.spin i,.spin b{position:absolute;inset:0;display:block}
+.in{animation:deal 1.9s both cubic-bezier(.2,.75,.25,1)}.go2{animation:turn 16s linear infinite}
+.spin .slot{inset:auto;width:21%;height:21%;left:39.500%;top:39.500%;transform:rotate(var(--a)) translateY(calc(var(--d)*-.395)) rotate(calc(var(--a)*-1))}
+.spin .un{animation:undeal 1.9s both cubic-bezier(.2,.75,.25,1)}.spin .un b{animation:turn 16s linear infinite reverse}
+.spin img{width:100%;height:100%;display:block;border-radius:11%;box-shadow:0 5px 14px #0006}
+#intro.out{opacity:0;pointer-events:none}#intro.out #wheel{transform:scale(1.7) rotate(25deg)}
+#go{background:#f8d868;color:#25235c;font-size:19px;padding:12px 34px;min-height:54px;animation:pop .6s 1.5s both}
+@keyframes deal{from{transform:rotate(-540deg) scale(.05)}to{transform:none}}
+@keyframes undeal{from{transform:rotate(540deg)}to{transform:none}}
+@keyframes turn{to{transform:rotate(360deg)}}@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+</style>
+<div id="intro" role="dialog" aria-label="Welcome"><div id="wheel"><div class="spin in"><div class="spin go2" id="ring"></div></div><h1>Game<br>Night<br>Scorekeeper</h1></div><button id="go">Let’s play</button></div>
+<script>{const L=['flip7','fivecrowns','skipbo','playnine','skyjo','sweep','scatter','chameleon'];document.getElementById('ring').innerHTML=L.map((k,i)=>`<i class="slot" style="--a:${i*45}deg"><i class="un"><b><img src="img/${k}.webp" alt=""></b></i></i>`).join('')}</script>
+<main>
+<div id="bar"><button id="share" data-a="link" aria-label="Share this app" title="Share"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.500 7 12 2.500 16.500 7M8 11H5v10h14V11h-3"/></svg></button><div id="modes" role="group" aria-label="Color mode"><button data-a="look" data-v="">Auto</button><button data-a="look" data-v="light">Light</button><button data-a="look" data-v="dark">Dark</button></div></div>
 
 <style>
 #home>header{margin-bottom:18px}#home>header p{opacity:.9;margin-top:6px}
@@ -70,7 +88,6 @@ html:has(dialog[open]){overflow:hidden}
 .list button{display:flex;width:100%;text-align:left;gap:12px;align-items:center;justify-content:space-between;margin-top:8px}
 .list small{display:block;font-weight:400;color:var(--soft);font-size:13px}
 @media(max-width:600px){#home>header{margin-bottom:14px}#deck{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}#deck button{border-radius:13px;padding:5px 5px 0}#deck span{font-size:13px;padding:7px 1px 8px}#deck [aria-pressed=true]{transform:none;outline-width:3px}}
-#take ol{margin:8px 0 0;padding-left:20px}#take code{display:block;background:var(--key);padding:10px 12px;border-radius:12px;font-size:13px;margin:10px 0;overflow-wrap:anywhere;user-select:all}
 </style>
 <section id="home">
 <header><h1>Who’s keeping score?</h1><p>Pick a game, add your players, deal.</p></header>
@@ -89,13 +106,10 @@ html:has(dialog[open]){overflow:hidden}
   </div>
   <button class="go" data-a="start" id="start">Start game</button>
  </div>
- <div class="stack">
-  <div class="panel list" id="openp"><h2>Pick up where you left off</h2><div id="open"></div></div>
-  <div class="panel" id="winp"><h2>House standings</h2><div id="wins"></div></div>
-  <div class="panel list" id="pastp"><h2>Past games</h2><div id="past"></div></div>
-  <div class="panel" id="empty"><h2>Your record book starts here</h2><p style="margin-top:8px">Finish a game and the wins, final scores and regular players all show up here for next time.</p></div>
-  <div class="panel" id="take"><h2>Pass it around</h2><p style="margin-top:8px">Send a friend this link. Everyone gets their own private record book.</p><code id="lnk"></code><button data-a="link" style="width:100%">Share link</button>
-  <div id="keep"><p style="margin-top:14px"><b>Add it to your phone first, then play</b></p><ol class="soft"><li>iPhone: open this in Safari, tap Share, then Add to Home Screen.</li><li>Android: open this in Chrome, tap the three-dot menu, then Add to Home screen or Install app.</li><li>Open it from the new icon. Scores live in that app, on that phone.</li></ol></div></div>
+ <div class="panel stack" id="book"><div><h2 id="bookt">Your record book starts here</h2><p id="empty" style="margin-top:8px">Finish a game and the wins, final scores and regular players all show up here for next time.</p></div>
+  <div class="list" id="openp"><h3>Pick up where you left off</h3><div id="open"></div></div>
+  <div id="winp"><h3>House standings</h3><div id="wins"></div></div>
+  <div class="list" id="pastp"><h3>Past games</h3><div id="past"></div></div>
  </div>
 </div>
 </section>
@@ -243,7 +257,7 @@ function home(){
  $('open').innerHTML=op.map(g=>li(g,`Round ${g.rounds.length+1}: ${and(g.players.map(p=>p.n))}`)).join('');$('openp').hidden=!op.length;
  $('past').innerHTML=pa.slice(0,40).map(g=>{const r=result(g);return li(g,`${and(r.w.map(p=>p.n))} won with ${r.w[0].t}`)}).join('');$('pastp').hidden=!pa.length;
  $('wins').innerHTML=Object.values(wins).sort((a,b)=>b.w-a.w||a.g-b.g).slice(0,10).map((w,i)=>`<div class="row sp" style="margin-top:10px;flex-wrap:nowrap"><span class="row" style="flex-wrap:nowrap">${av(w.n,i)}<b>${esc(w.n)}</b></span><span><span class="num" style="font-size:24px">${w.w}</span> <span class="soft">${w.w===1?'win':'wins'} in ${w.g}</span></span></div>`).join('');$('winp').hidden=!pa.length;
- $('empty').hidden=!!all.length}
+ $('empty').hidden=!!all.length;$('bookt').textContent=all.length?'Your record book':'Your record book starts here'}
 
 /* scoreboard */
 function board(){
@@ -352,7 +366,7 @@ function seat(n){n=n.trim();if(!n)return;if(ui.names.some(m=>m.toLowerCase()===n
 
 const A={
  pick(v){ui.pick=v;render();rulesFor();if(innerWidth<=600)$('setTitle').parentNode.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});if(v==='custom')$('cname').focus({preventScroll:true})},
- async link(){if(navigator.share){try{await navigator.share({title:'Game night scorekeeper',url:LINK})}catch{}return}try{await navigator.clipboard.writeText(LINK);toast('Link copied')}catch{toast('Press and hold the link to copy it')}},
+ async link(){if(navigator.share){try{return await navigator.share({title:'Game night scorekeeper',url:LINK})}catch(e){if(e.name==='AbortError')return}}try{await navigator.clipboard.writeText(LINK);toast('Link copied. Paste it in a text.')}catch{toast(LINK.replace('https://',''))}},
  unseat(v){ui.names.splice(+v,1);home()},seat(v){seat(v);home()},
  start(){if($('pname').value.trim()){seat($('pname').value);$('pname').value=''}
   const c=card(),end=$('end').value,goal=parseInt($('goal').value,10),name=c.k==='custom'?$('cname').value.trim():c.n;
@@ -396,9 +410,14 @@ document.addEventListener('submit',e=>{if(e.target.id!=='optf')return;e.preventD
  g.players.forEach(p=>p.n=$('n-'+p.id).value.trim()||p.n);const nw=$('n-new').value.trim();if(nw)g.players.push({id:'p'+uid(),n:nw});
  const gl=parseInt($('n-goal')?.value,10);if(gl>0)g.goal=gl;$('opt').close();save(g)});
 function render(){for(const g of Object.values(games))if(g.help==='cham')g.k='chameleon';/* early versions saved these as custom */const on=!!games[ui.gid],tk=on?games[ui.gid].k:card().k;document.body.dataset.g=PIC.includes(tk)?tk:'custom';document.body.classList.toggle('playing',on);$('home').hidden=on;$('game').hidden=!on;if(on)board();else home();tools()}
+/* welcome: opens the app by itself after a few seconds; skipped when returning to a game */
+function intro(){const el=$('intro'),m=document.querySelector('main');if(!el)return;if(games[ui.gid]){el.remove();return}
+ m.inert=true;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let t;
+ const end=()=>{if(el.classList.contains('out'))return;clearTimeout(t);m.inert=false;el.classList.add('out');setTimeout(()=>el.remove(),600)};
+ el.addEventListener('click',end);t=setTimeout(end,calm?2000:4500)}
 function look(){const v=LS.get('gn-look','');if(v)document.documentElement.dataset.mode=v;else delete document.documentElement.dataset.mode;document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))}
-function boot(d={}){$('lnk').textContent=LINK;look();if('serviceWorker' in navigator&&location.protocol==='https:'||location.hostname==='localhost')navigator.serviceWorker.register('sw.js').catch(()=>{});ui={...ui,...LS.get('gn-ui',{}),...d.ui};if(!games[ui.gid])ui.gid=null;
- if(d.ent&&games[d.ent.gid])ent=d.ent;render();rulesFor();
+function boot(d={}){look();if('serviceWorker' in navigator&&location.protocol==='https:'||location.hostname==='localhost')navigator.serviceWorker.register('sw.js').catch(()=>{});ui={...ui,...LS.get('gn-ui',{}),...d.ui};if(!games[ui.gid])ui.gid=null;
+ if(d.ent&&games[d.ent.gid])ent=d.ent;render();intro();rulesFor();
  for(const k in d.f||{})if($(k))$(k).value=d.f[k];goalUI();if(d.o&&ent)openEntAgain();connect()}
 function openEntAgain(){drawEnt();$('ent').showModal()}
 const H=window.claude?.hot;
