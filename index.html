@@ -125,7 +125,7 @@ html:has(dialog[open]){overflow:hidden}
 #dock button{width:100%;max-width:560px}
 </style>
 <section id="game" hidden>
-<div id="hero"><div class="row sp" id="ghead"><button class="ghost" data-a="home">All games</button><button class="ghost" data-a="opts">Game options</button></div>
+<div id="hero"><div class="row sp" id="ghead"><button class="ghost" data-a="home">All games</button><button class="ghost" data-a="opts">Players &amp; options</button></div>
 <div id="title"><div id="gpic"></div><div><h1 id="gname"></h1><p id="gsub" style="margin-top:6px"></p></div></div></div>
 <div id="win" hidden></div>
 <div class="panel" id="tools" hidden><div id="let" class="num" aria-live="polite"></div><div id="clock" class="num" role="timer"></div><button data-a="roll" id="roll">Roll letter</button><button data-a="time" id="tgo"></button><div id="lens" class="row"></div></div>
@@ -153,6 +153,7 @@ dialog::backdrop{background:#0b1314b0}
 #toast button{background:var(--sun);color:var(--on)}
 #stat{font-size:13px;opacity:.85;margin-top:22px;text-align:center}
 dialog{overscroll-behavior:contain}.first{width:100%;margin-top:10px;border:2px solid var(--line);background:var(--card)}.first[aria-pressed=true]{background:var(--sun);color:var(--on);border-color:var(--sun)}
+#optf .row>input{flex:1}#optf .rm{flex:none;padding:8px 12px;font-size:14px}#optf .rm:disabled{opacity:.4}
 #ent .course{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:14px}.course button{font:400 21px/1 "Lilita One",Impact,sans-serif;height:48px;padding:0;background:var(--key);border:2px solid transparent}.course [aria-pressed=true]{border-color:var(--red)}.course .mt{background:var(--sun);color:var(--on)}
 #ent .foot{position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom,0px));background:var(--card);padding:10px 0 calc(12px + env(safe-area-inset-bottom,0px));margin:4px 0 -12px;z-index:2}
 #sheet th:first-child{position:sticky;left:0;background:var(--card);z-index:1}
@@ -236,7 +237,7 @@ const stat=ok=>$('stat').textContent=ok?'Saved to your account. Only you can see
 function connect(){stat(0);navigator.storage?.persist?.().catch(()=>{})}
 
 /* game maths */
-const tot=(g,p)=>g.rounds.reduce((a,r)=>a+(r.s[p]||0),0);
+const tot=(g,p)=>(g.players.find(x=>x.id===p)?.base||0)+g.rounds.reduce((a,r)=>a+(r.s[p]||0),0);
 function rank(g){const a=g.players.map((p,i)=>({...p,i,t:tot(g,p.id)}));a.sort((x,y)=>(g.low?x.t-y.t:y.t-x.t)||x.i-y.i);a.forEach((p,i)=>p.r=i&&a[i-1].t===p.t?a[i-1].r:i+1);return a}
 function result(g){const a=rank(g),w=a.filter(p=>p.r===1);
  if(!g.rounds.length)return{a,w:[],over:false};
@@ -291,7 +292,7 @@ function board(){
  $('board').innerHTML=R.a.map(p=>{const d=last?last.s[p.id]||0:0,lead=n&&p.r===1;
   const gap=Math.abs(p.t-R.a[0].t);
   return`<div class="pl ${lead?'top':''}">${av(p.n,p.i)}<div><strong>${esc(p.n)}</strong><span class="soft">${n?`${lead?(R.w.length>1?'Tied for first':'In the lead'):gap+' behind'} · last ${rd(g)} ${d>0?'+':''}${d}`:p.i===0?(g.help==='scatter'?'Rolls first':'Deals first'):'Ready'}</span></div><span class="num">${p.t}</span><i><u style="width:${Math.max(0,Math.min(100,p.t/mx*100))}%;background:${lead?'var(--on)':HUE[p.i%HUE.length]}"></u></i></div>`}).join('');
- $('sheet').innerHTML=n?`<h2>Score sheet</h2><p class="soft">Tap any score to fix it.</p><div class="scroll"><table><thead><tr><th>${Rd(g)}</th>${g.players.map(p=>`<th>${esc(p.n)}</th>`).join('')}</tr></thead><tbody>${g.rounds.map((r,i)=>`<tr><th><button data-a="fix" data-v="${i}" aria-label="Edit round ${i+1}">${g.help==='crowns'&&F[i]?`${i+1} (${F[i]})`:g.letters?.[i]?`${i+1} (${esc(g.letters[i])})`:i+1}</button></th>${g.players.map(p=>`<td><button data-a="fix" data-v="${i}" data-p="${p.id}">${r.s[p.id]||0}</button></td>`).join('')}</tr>`).join('')}</tbody><tfoot><tr><th>Total</th>${g.players.map(p=>`<td>${tot(g,p.id)}</td>`).join('')}</tr></tfoot></table></div>`:
+ $('sheet').innerHTML=n?`<h2>Score sheet</h2><p class="soft">Tap any score to fix it.</p><div class="scroll"><table><thead><tr><th>${Rd(g)}</th>${g.players.map(p=>`<th>${esc(p.n)}</th>`).join('')}</tr></thead><tbody>${g.rounds.map((r,i)=>`<tr><th><button data-a="fix" data-v="${i}" aria-label="Edit round ${i+1}">${g.help==='crowns'&&F[i]?`${i+1} (${F[i]})`:g.letters?.[i]?`${i+1} (${esc(g.letters[i])})`:i+1}</button></th>${g.players.map(p=>`<td><button data-a="fix" data-v="${i}" data-p="${p.id}">${i<(p.from||0)?'–':r.s[p.id]||0}</button></td>`).join('')}</tr>`).join('')}</tbody><tfoot><tr><th>Total</th>${g.players.map(p=>`<td>${tot(g,p.id)}</td>`).join('')}</tr></tfoot></table></div>`:
   `<h2>Fresh score sheet</h2><p style="margin-top:6px">Play your first hand, then tap the button below to score it.</p>`;
  $('dock').hidden=R.over;$('enter').textContent=ent&&ent.gid===g.id&&ent.edit==null&&Object.keys(ent.v).length?`Finish scoring ${rd(g)} ${n+1}`:`Score ${rd(g)} ${n+1}`}
 
@@ -372,16 +373,29 @@ function saveRound(){const g=games[ent.gid],s={},m=ent.v.cham;if(g.help==='cham'
 function toast(m,fn){undo=fn;$('toast').hidden=false;$('toast').innerHTML=`<span>${esc(m)}</span>${fn?'<button data-a="undo">Undo</button>':''}`;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,fn?7000:2500)}
 
 /* options */
-function opts(){const g=games[ui.gid];$('opt').innerHTML=`<form id="optf" class="stack"><div class="row sp"><h2>Game options</h2><button type="button" data-a="closeopt">Close</button></div>
- ${g.players.map((p,i)=>`<label>Player ${i+1}<input id="n-${p.id}" value="${esc(p.n)}" maxlength="14" required></label>`).join('')}
- <label>Add a late arrival (starts at 0)<input id="n-new" maxlength="14" placeholder="Name or initials"></label>
- ${g.end!=='none'?`<label>${g.end==='rounds'?'Rounds':'Point goal'}<input id="n-goal" type="number" min="1" required value="${g.goal}"></label>`:''}
- <button class="go">Save changes</button><div class="foot" style="margin:0">${g.rounds.length&&!result(g).over?'<button type="button" data-a="finish">End game now</button>':'<span></span>'}<button type="button" data-a="delgame">Delete game</button></div></form>`;$('opt').showModal()}
+/* players & options: edits a draft, applied on Save */
+let od=null;
+function opts(){const g=games[ui.gid];od={pl:clone(g.players),start:'0',err:''};drawOpts();$('opt').showModal()}
+function drawOpts(){const g=games[ui.gid],n=g.rounds.length,R=result(g),lt=n?R.a.at(-1)?.t:0,f=document.activeElement?.id;
+ $('opt').innerHTML=`<form id="optf" class="stack"><div class="row sp"><h2>Players &amp; options</h2><button type="button" data-a="closeopt">Close</button></div>
+ <div class="stack" style="gap:8px">${od.pl.map((p,i)=>`<div class="row" style="flex-wrap:nowrap">${av(p.n,i)}<input id="n-${p.id}" value="${esc(p.n)}" maxlength="14" required aria-label="Name for player ${i+1}"><button type="button" class="rm" data-a="oprem" data-v="${p.id}" aria-label="Remove ${esc(p.n)}" ${od.pl.length<=2?'disabled':''}>Remove</button></div>`).join('')}</div>
+ ${od.pl.length<=2?'<p class="soft" style="margin-top:-6px">A game needs at least two players.</p>':''}
+ <div class="row" style="flex-wrap:nowrap"><input id="n-new" maxlength="14" placeholder="Add a player" aria-label="New player name or initials" autocomplete="off" autocapitalize="words"><button type="button" data-a="opadd">Add</button></div>
+ ${n?`<label>New players start at<select id="n-start"><option value="0" ${od.start==='0'?'selected':''}>0</option><option value="last" ${od.start==='last'?'selected':''}>Last place’s score (${lt})</option></select></label>`:''}
+ ${od.err?`<p class="err" role="alert" style="margin:0">${esc(od.err)}</p>`:''}
+ ${g.end!=='none'?`<label>${g.end==='rounds'?'Rounds':'Point goal'}<input id="n-goal" type="number" min="1" required value="${od.goal??g.goal}"></label>`:''}
+ <button class="go">Save changes</button><div class="foot" style="margin:0">${n&&!R.over?'<button type="button" data-a="finish">End game now</button>':'<span></span>'}<button type="button" data-a="delgame">Delete game</button></div></form>`;
+ if(f&&$(f))$(f).focus()}
+function keepOpts(){od.pl.forEach(p=>{const e=$('n-'+p.id);if(e)p.n=e.value});if($('n-goal'))od.goal=$('n-goal').value;if($('n-start'))od.start=$('n-start').value}
 function start(names,r){const g={id:uid(),...r,players:names.map((n,i)=>({id:'p'+i,n})),rounds:[],made:Date.now()};ui.gid=g.id;ent=null;$('setup').close();save(g);scrollTo(0,0)}
 function seat(n){n=n.trim();if(!n)return;$('serr').hidden=true;if(ui.names.some(m=>m.toLowerCase()===n.toLowerCase()))return say(n+' is already playing');if(ui.names.length>=18)return say('18 players is the limit');ui.names.push(n)}
 
 const A={
  pick(v){ui.pick=v;$('serr').hidden=true;$('ruleset').open=v==='custom';$('setup').showModal();render();rulesFor();$('setup').scrollTop=0;if(v==='custom')$('cname').focus()},
+ oprem(v){keepOpts();od.pl=od.pl.filter(p=>p.id!==v);od.err='';drawOpts()},
+ opadd(){keepOpts();const g=games[ui.gid],n=$('n-new').value.trim();od.err='';
+  if(!n)od.err='Type a name first.';else if(od.pl.some(p=>p.n.trim().toLowerCase()===n.toLowerCase()))od.err=n+' is already playing.';else if(od.pl.length>=18)od.err='18 players is the limit.';
+  else od.pl.push({id:'p'+uid(),n,new:1});drawOpts();$('n-new').focus()},
  closeset(){$('setup').close()},
  async link(){if(navigator.share){try{return await navigator.share({title:'Game night scorekeeper',url:LINK})}catch(e){if(e.name==='AbortError')return}}try{await navigator.clipboard.writeText(LINK);toast('Link copied. Paste it in a text.')}catch{toast(LINK.replace('https://',''))}},
  unseat(v){ui.names.splice(+v,1);home()},seat(v){seat(v);home()},
@@ -426,9 +440,16 @@ $('addf').addEventListener('submit',e=>{e.preventDefault();seat($('pname').value
 $('end').addEventListener('change',()=>{$('goal').value=$('end').value==='rounds'?10:100;goalUI()});
 $('low').addEventListener('change',goalUI);$('goal').addEventListener('input',goalUI);
 $('setup').addEventListener('close',()=>{$('serr').hidden=true;render()});
-document.addEventListener('submit',e=>{if(e.target.id!=='optf')return;e.preventDefault();const g=games[ui.gid];
- g.players.forEach(p=>p.n=$('n-'+p.id).value.trim()||p.n);const nw=$('n-new').value.trim();if(nw)g.players.push({id:'p'+uid(),n:nw});
- const gl=parseInt($('n-goal')?.value,10);if(gl>0)g.goal=gl;$('opt').close();save(g)});
+document.addEventListener('submit',e=>{if(e.target.id!=='optf')return;e.preventDefault();keepOpts();const g=games[ui.gid],old=clone(g);
+ if($('n-new').value.trim()){A.opadd();if(od.err)return}
+ const nm=od.pl.map(p=>p.n.trim().toLowerCase());if(nm.some((x,i)=>!x||nm.indexOf(x)!==i)){od.err='Every player needs a different name.';return drawOpts()}
+ const n=g.rounds.length,R=result(g),lt=n?R.a.at(-1).t:0,gone=g.players.filter(p=>!od.pl.some(q=>q.id===p.id)),add=od.pl.filter(p=>p.new);
+ g.players=od.pl.map(p=>{const o=g.players.find(q=>q.id===p.id);if(o)return{...o,n:p.n.trim()};const q={id:p.id,n:p.n.trim()};if(n){q.from=n;if(od.start==='last'&&lt)q.base=lt}return q});
+ const gl=parseInt(od.goal,10);if(gl>0)g.goal=gl;
+ if(ent&&ent.gid===g.id&&gone.some(p=>ent.v[p.id]||ent.cur===p.id))ent=null;
+ $('opt').close();save(g);
+ const msg=[add.length&&`Added ${and(add.map(p=>p.n.trim()))}`,gone.length&&`Removed ${and(gone.map(p=>p.n))}`].filter(Boolean).join('. ');
+ toast(msg||'Changes saved',gone.length||add.length?()=>save({...old,at:g.at}):null)});
 function render(){for(const g of Object.values(games))if(g.help==='cham')g.k='chameleon';/* early versions saved these as custom */const on=!!games[ui.gid],tk=on?games[ui.gid].k:$('setup').open?card().k:'home';document.body.dataset.g=tk==='home'?tk:PIC.includes(tk)?tk:'custom';document.body.classList.toggle('playing',on);$('home').hidden=on;$('game').hidden=!on;if(on)board();else home();tools()}
 /* welcome: opens the app by itself after a few seconds; skipped when returning to a game */
 function intro(){const el=$('intro'),m=document.querySelector('main');if(!el)return;if(games[ui.gid]){el.remove();return}
