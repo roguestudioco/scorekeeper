@@ -26,7 +26,7 @@ body[data-g=playnine]{--g:#1f6539;--b:#8cc06a;--sun:light-dark(#f8c945,#e0ae30);
 body[data-g=skyjo]{--g:#146ca6;--b:#62bdee;--sun:light-dark(#ffe06a,#e6c64c);--on:#1f2b57;--st:linear-gradient(90deg,#4a3aa0,#c42d86,#e8512f,#f6d43a,#52b043,#2ba6c9)}
 body[data-g=scatter]{--g:#bf2a2d;--b:#f0928c;--sun:light-dark(#ffd95a,#e6bd3f);--on:#2a2222;--st:linear-gradient(90deg,#f58a62 20%,#58b2e6 20% 40%,#d81f86 40% 60%,#6fb56b 60% 80%,#b79ad0 80%)}
 body[data-g=chameleon]{--g:#146c7b;--b:#efdf55;--sun:light-dark(#4fc497,#46ac86);--on:#0c3038;--st:repeating-linear-gradient(90deg,#3db489 0 14px,#f7ea58 14px 28px)}
-body[data-g=rummikub]{--g:#1f4f8f;--b:#e9c98f;--sun:light-dark(#f29a2e,#d9862a);--on:#1d1b22;--st:linear-gradient(90deg,#d23a32 25%,#1f4f8f 25% 50%,#f29a2e 50% 75%,#1d1b22 75%)}
+body[data-g=rummikub]{--g:#142a5c;--b:#8ea6d6;--sun:light-dark(#d9192b,#d22a35);--on:#fff;--st:linear-gradient(90deg,#1f74c4 25%,#d9192b 25% 50%,#1d1b22 50% 75%,#f4c22b 75%)}
 body[data-g=sweep]{--sun:light-dark(#f2c95f,#d9b04a);--st:linear-gradient(90deg,#c23b3b 33%,#f2c14e 33% 66%,#2f5d9b 66%)}
 body[data-g=custom]{--g:#725a2f;--b:#d3b681}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -169,7 +169,7 @@ dialog{overscroll-behavior:contain}.first{width:100%;margin-top:10px;border:2px 
 #shead button{align-self:start;background:#0000003d;color:#fff}#shead h2{font-size:30px}
 #spic>*{display:block;width:76px;height:auto;aspect-ratio:1;border-radius:9%;font-family:"Lilita One",Impact,sans-serif}
 #sbody{padding:16px 16px 0}#sbody h3{margin-bottom:-4px}
-#sbody summary{cursor:pointer;min-height:44px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:600}#sbody summary::-webkit-details-marker{display:none}#sbody summary b{color:var(--red);flex:none}
+#sbody summary{cursor:pointer;min-height:44px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:600}#sbody summary::-webkit-details-marker{display:none}#sbody summary b{color:var(--red);flex:none}#ruleset[open] .rtog::after{content:"Hide"}#ruleset:not([open]) .rtog::after{content:"Change"}#ruleset{border-top:1px solid var(--line);padding-top:6px}
 #sfoot{position:sticky;bottom:0;background:var(--card);padding:12px 16px calc(16px + env(safe-area-inset-bottom,0px))}#sfoot .go{width:100%}
 </style>
 <dialog id="setup" aria-labelledby="setTitle">
@@ -181,7 +181,7 @@ dialog{overscroll-behavior:contain}.first{width:100%;margin-top:10px;border:2px 
  <form id="addf" class="row" style="flex-wrap:nowrap"><input id="pname" maxlength="14" placeholder="Name or initials" aria-label="Player name or initials" autocomplete="off" autocapitalize="words"><button>Add</button></form>
  <div id="seats" class="row"></div>
  <div id="known" class="row"></div>
- <details id="ruleset"><summary><span id="rsum"></span><b>Change</b></summary><div class="rules">
+ <details id="ruleset"><summary><span id="rsum"></span><b class="rtog"></b></summary><div class="rules">
   <label>Winner has<select id="low"><option value="0">High score</option><option value="1">Low score</option></select></label>
   <label>Game ends at<select id="end"><option value="points">Point goal</option><option value="rounds">Set rounds</option><option value="none">When we say so</option></select></label>
   <label id="goall"><span id="goalt">Points</span><input id="goal" type="number" inputmode="numeric" min="1"></label>
@@ -398,7 +398,7 @@ function start(names,r){const g={id:uid(),...r,players:names.map((n,i)=>({id:'p'
 function seat(n){n=n.trim();if(!n)return;$('serr').hidden=true;if(ui.names.some(m=>m.toLowerCase()===n.toLowerCase()))return say(n+' is already playing');if(ui.names.length>=18)return say('18 players is the limit');ui.names.push(n)}
 
 const A={
- pick(v){ui.pick=v;$('serr').hidden=true;$('ruleset').open=v==='custom';$('setup').showModal();render();rulesFor();$('setup').scrollTop=0;if(v==='custom')$('cname').focus()},
+ pick(v){ui.pick=v;$('serr').hidden=true;$('ruleset').open=true;$('setup').showModal();render();rulesFor();$('setup').scrollTop=0;if(v==='custom')$('cname').focus()},
  oprem(v){keepOpts();od.pl=od.pl.filter(p=>p.id!==v);od.err='';drawOpts()},
  opadd(){keepOpts();const g=games[ui.gid],n=$('n-new').value.trim();od.err='';
   if(!n)od.err='Type a name first.';else if(od.pl.some(p=>p.n.trim().toLowerCase()===n.toLowerCase()))od.err=n+' is already playing.';else if(od.pl.length>=18)od.err='18 players is the limit.';
