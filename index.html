@@ -26,6 +26,7 @@ body[data-g=playnine]{--g:#1f6539;--b:#8cc06a;--sun:light-dark(#f8c945,#e0ae30);
 body[data-g=skyjo]{--g:#146ca6;--b:#62bdee;--sun:light-dark(#ffe06a,#e6c64c);--on:#1f2b57;--st:linear-gradient(90deg,#4a3aa0,#c42d86,#e8512f,#f6d43a,#52b043,#2ba6c9)}
 body[data-g=scatter]{--g:#bf2a2d;--b:#f0928c;--sun:light-dark(#ffd95a,#e6bd3f);--on:#2a2222;--st:linear-gradient(90deg,#f58a62 20%,#58b2e6 20% 40%,#d81f86 40% 60%,#6fb56b 60% 80%,#b79ad0 80%)}
 body[data-g=chameleon]{--g:#146c7b;--b:#efdf55;--sun:light-dark(#4fc497,#46ac86);--on:#0c3038;--st:repeating-linear-gradient(90deg,#3db489 0 14px,#f7ea58 14px 28px)}
+body[data-g=rummikub]{--g:#1f4f8f;--b:#e9c98f;--sun:light-dark(#f29a2e,#d9862a);--on:#1d1b22;--st:linear-gradient(90deg,#d23a32 25%,#1f4f8f 25% 50%,#f29a2e 50% 75%,#1d1b22 75%)}
 body[data-g=sweep]{--sun:light-dark(#f2c95f,#d9b04a);--st:linear-gradient(90deg,#c23b3b 33%,#f2c14e 33% 66%,#2f5d9b 66%)}
 body[data-g=custom]{--g:#725a2f;--b:#d3b681}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -59,7 +60,7 @@ html:has(dialog[open]){overflow:hidden}
 #wheel h1{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:calc(var(--d)*.075);animation:pop .7s 1s both cubic-bezier(.3,1.5,.5,1)}
 .spin,.spin i,.spin b{position:absolute;inset:0;display:block}
 .in{animation:deal 1.9s both cubic-bezier(.2,.75,.25,1)}.go2{animation:turn 16s linear infinite}
-.spin .slot{inset:auto;width:21%;height:21%;left:39.500%;top:39.500%;transform:rotate(var(--a)) translateY(calc(var(--d)*-.395)) rotate(calc(var(--a)*-1))}
+.spin .slot{inset:auto;width:19%;height:19%;left:40.500%;top:40.500%;transform:rotate(var(--a)) translateY(calc(var(--d)*-.395)) rotate(calc(var(--a)*-1))}
 .spin .un{animation:undeal 1.9s both cubic-bezier(.2,.75,.25,1)}.spin .un b{animation:turn 16s linear infinite reverse}
 .spin img{width:100%;height:100%;display:block;border-radius:11%;box-shadow:0 5px 14px #0006}
 #intro.out{opacity:0;pointer-events:none}#intro.out #wheel{transform:scale(1.7) rotate(25deg)}
@@ -69,7 +70,7 @@ html:has(dialog[open]){overflow:hidden}
 @keyframes turn{to{transform:rotate(360deg)}}@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
 </style>
 <div id="intro" role="dialog" aria-label="Welcome"><div id="wheel"><div class="spin in"><div class="spin go2" id="ring"></div></div><h1>Game<br>Night<br>Scorekeeper</h1></div><button id="go">Let’s play</button></div>
-<script>{const L=['flip7','fivecrowns','skipbo','playnine','skyjo','sweep','scatter','chameleon'];document.getElementById('ring').innerHTML=L.map((k,i)=>`<i class="slot" style="--a:${i*45}deg"><i class="un"><b><img src="img/${k}.webp" alt=""></b></i></i>`).join('')}</script>
+<script>{const L=['flip7','fivecrowns','skipbo','playnine','skyjo','rummikub','sweep','scatter','chameleon'];document.getElementById('ring').innerHTML=L.map((k,i)=>`<i class="slot" style="--a:${i*360/L.length}deg"><i class="un"><b><img src="img/${k}.webp" alt=""></b></i></i>`).join('')}</script>
 <main>
 <div id="bar"><button id="share" data-a="link" aria-label="Share this app" title="Share"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.500 7 12 2.500 16.500 7M8 11H5v10h14V11h-3"/></svg></button><div id="modes" role="group" aria-label="Color mode"><button data-a="look" data-v="">Auto</button><button data-a="look" data-v="light">Light</button><button data-a="look" data-v="dark">Dark</button></div></div>
 
@@ -204,11 +205,12 @@ const PRE=[
  {k:'skipbo',n:'Skip-Bo',g:'12',c:'#44669c',low:0,end:'points',goal:500,help:'left',t:'Enter the cards left in each stock pile. The winner gets 25, plus 5 for every card the others hold.'},
  {k:'playnine',n:'Play Nine',g:'9',c:'#5b7340',low:1,end:'rounds',goal:9,help:'nine',t:'Nine holes, lowest score wins. Tap in each player’s eight cards. Matching columns cancel and bonuses come off for you.'},
  {k:'skyjo',n:'Skyjo',g:'−2',c:'#3f6f9a',low:1,end:'points',goal:100,help:'skyjo',t:'Tap the cards left in each grid and mark who went out first. If they didn’t have the lowest score, it doubles for you.'},
+ {k:'rummikub',n:'Rummikub',g:'R',c:'#1f4f8f',low:0,end:'none',goal:0,help:'rummi',t:'Tap the tiles left on each rack (joker counts 30) and mark who called Rummikub. Everyone else goes minus, the winner gets the total as a plus.'},
  {k:'sweep',n:'Sweep',g:'♠'+T,c:'#4a5a60',low:0,end:'points',goal:100,t:'House rules vary, so set the goal and winner to match how you play.'},
  {k:'scatter',n:'Scattergories',g:'A–Z',c:'#7d5a3c',low:0,end:'rounds',goal:3,help:'scatter',t:'Roll a letter, run the timer, then tap how many answers scored. Give 2 for alliteration if you play that way.'},
  {k:'chameleon',n:'Chameleon',g:'?',c:'#4f7048',low:0,end:'points',goal:5,help:'cham',t:'Tap who the Chameleon was and how it ended. Points go to the right people. First to 5, best with 3 to 8 players.'}];
 /* tiles: supplied images in img/, original drawings (120 x 80) for the rest */
-const PIC=['flip7','fivecrowns','skipbo','playnine','skyjo','scatter','chameleon','sweep'];
+const PIC=['flip7','fivecrowns','skipbo','playnine','skyjo','rummikub','scatter','chameleon','sweep'];
 const cd=(x,y,r,f,t='',w=22,h=31)=>`<g transform="translate(${x} ${y}) rotate(${r})"><rect x="${-w/2+1.5}" y="${-h/2+2}" width="${w}" height="${h}" rx="3.5" fill="#0003"/><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="3.5" fill="${f}"/>${t!==''?`<text y="5.5" text-anchor="middle" font-size="16" fill="#26363a">${t}</text>`:''}</g>`;
 const ART={
 custom:['#7a6236','<g transform="rotate(-10 42 46)"><rect x="22" y="28" width="38" height="38" rx="8" fill="#0003"/><rect x="20" y="25" width="38" height="38" rx="8" fill="#f4efe4"/><g fill="#26363a"><circle cx="30" cy="35" r="3.500"/><circle cx="48" cy="35" r="3.500"/><circle cx="39" cy="44" r="3.500"/><circle cx="30" cy="53" r="3.500"/><circle cx="48" cy="53" r="3.500"/></g></g><path d="M74 68Q80 58 82 42H94Q96 58 102 68Z" fill="#e9b7a0"/><circle cx="88" cy="32" r="12" fill="#e9b7a0"/><path d="M70 68h36" stroke="#c98f76" stroke-width="6" stroke-linecap="round"/>']};
@@ -324,17 +326,18 @@ function nine(c){let t=0;const m={};nineCols(c).forEach(([a,b])=>{const A=+(a||0
 const rd=g=>g.help==='nine'?'hole':'round',Rd=g=>g.help==='nine'?'Hole':'Round';
 function openEnt(edit,pid){const g=games[ui.gid];
  if(edit!=null){const r=g.rounds[edit],src=r.raw||r.s;if(r.cham){ent={gid:g.id,edit,cur:g.players[0].id,v:{cham:{...r.cham}},err:''};drawEnt();return $('ent').showModal()}ent={gid:g.id,edit,cur:pid||g.players[0].id,mode:'pad',v:{},err:''};g.players.forEach(p=>ent.v[p.id]={t:String(src[p.id]||0),fresh:1});ent.out=r.out}
- else if(!ent||ent.gid!==g.id||ent.edit!=null)ent={gid:g.id,edit:null,cur:g.players[0].id,mode:['flip7','crowns','scatter','nine','skyjo'].includes(g.help)?'cards':'pad',v:{},err:''};
+ else if(!ent||ent.gid!==g.id||ent.edit!=null)ent={gid:g.id,edit:null,cur:g.players[0].id,mode:['flip7','crowns','scatter','nine','skyjo','rummi'].includes(g.help)?'cards':'pad',v:{},err:''};
  drawEnt();if(!$('ent').open)$('ent').showModal()}
 function val(g,pid){const v=ent.v[pid];if(!v)return null;if(v.bust)return 0;if(v.c){
   if(g.help==='nine')return nine(v.c);
+  if(g.help==='rummi')return v.c.reduce((a,x)=>a+(x==='J'?30:+x),0);
   if(g.help==='skyjo')return v.c.reduce((a,x)=>a+ +x,0);
   if(g.help==='crowns')return v.c.reduce((a,x)=>a+(FV[x]||+x),0);
   const num=v.c.filter(x=>/^\d+$/.test(x)),add=v.c.filter(x=>x[0]==='+');
   return num.reduce((a,x)=>a+ +x,0)*(v.c.includes('x2')?2:1)+add.reduce((a,x)=>a+ +x,0)+(num.length===7?15:0)}
  return parseInt(v.t,10)||0}
 function drawEnt(){
- const g=games[ent.gid];if(!g)return;if(g.help==='cham'){const a=document.activeElement?.dataset,k=a?.a&&[a.a,a.v||''];drawCham(g);if(k)[...$('ent').querySelectorAll('[data-a]')].find(e=>e.dataset.a===k[0]&&(e.dataset.v||'')===k[1])?.focus({preventScroll:true});return}const rn=ent.edit??g.rounds.length,p=g.players.find(x=>x.id===ent.cur),v=ent.v[p.id]||{},c=v.c||[],hasCards=['flip7','crowns','scatter','nine','skyjo'].includes(g.help);
+ const g=games[ent.gid];if(!g)return;if(g.help==='cham'){const a=document.activeElement?.dataset,k=a?.a&&[a.a,a.v||''];drawCham(g);if(k)[...$('ent').querySelectorAll('[data-a]')].find(e=>e.dataset.a===k[0]&&(e.dataset.v||'')===k[1])?.focus({preventScroll:true});return}const rn=ent.edit??g.rounds.length,p=g.players.find(x=>x.id===ent.cur),v=ent.v[p.id]||{},c=v.c||[],hasCards=['flip7','crowns','scatter','nine','skyjo','rummi'].includes(g.help);
  const f=document.activeElement,fk=f?.dataset?.a&&[f.dataset.a,f.dataset.v||''],sx=$('turns')?.scrollLeft||0;
  const x=val(g,p.id),at=g.players.indexOf(p),lastP=at===g.players.length-1;
  const b=(k,l=k,cl='',dis)=>{const q=c.filter(y=>y===k).length;return`<button data-a="card" data-v="${k}" class="${cl}" aria-pressed="${q>0}" ${dis?'disabled':''}>${l}${q>1?`<small>${q}</small>`:''}</button>`};
@@ -342,16 +345,17 @@ function drawEnt(){
  if(ent.mode==='cards'&&g.help==='flip7'){const full=c.filter(y=>/^\d+$/.test(y)).length>=7;pad=`<div class="cards">${[...Array(13).keys()].map(i=>b(''+i,i,'',full&&!c.includes(''+i))).join('')}${b('x2','×2','w2')}${[2,4,6,8,10].map(i=>b('+'+i)).join('')}<button data-a="bust" class="w2" style="grid-column:span 3" aria-pressed="${!!v.bust}">Busted</button><button data-a="clear" class="w2">Clear</button></div>`}
  else if(ent.mode==='cards'&&g.help==='nine'){const at=v.at??c.findIndex(y=>!y),sel=c.length?at:0,cell=i=>{const y=c[i],mt=y&&y===c[i^1];return`<button data-a="slot" data-v="${i}" class="${mt?'mt':''}" aria-pressed="${i===sel}" aria-label="Column ${(i>>1)+1} ${i%2?'bottom':'top'}: ${y||'empty'}">${y||''}</button>`};
   pad=`<div class="course">${[0,2,4,6,1,3,5,7].map(cell).join('')}</div><div class="cards">${['-5',...Array(13).keys()].map(i=>`<button data-a="put" data-v="${i}">${i}</button>`).join('')}<button data-a="clear" aria-label="Clear all cards" style="font-size:17px">Clear</button></div>`}
+ else if(ent.mode==='cards'&&g.help==='rummi')pad=`<div class="cards">${[...Array(13).keys()].map(i=>b(String(i+1),i+1)).join('')}${b('J','Joker','w2')}<button data-a="back" class="w2" style="grid-column:span 3">Undo tile</button></div>`;
  else if(ent.mode==='cards'&&g.help==='skyjo')pad=`<div class="cards">${[...Array(15).keys()].map(i=>b(String(i-2),i-2,'',c.length>=12)).join('')}<button data-a="back" class="w2" style="grid-column:span 5">Undo card</button></div>`;
  else if(ent.mode==='cards'&&g.help==='scatter')pad=`<div class="cards">${[...Array(20).keys()].map(i=>`<button data-a="set" data-v="${i}" aria-pressed="${x===i}">${i}</button>`).join('')}</div>`;
  else if(ent.mode==='cards')pad=`<div class="cards">${F.map((k,i)=>b(k,k,'',i===rn)).join('')}${b('Wild','Wild','w2')}${b('Joker','Joker','w2')}<button data-a="zero" class="w2" style="grid-column:span 3">Went out</button><button data-a="back" class="w2">Undo card</button></div>`;
  else pad=`<div class="keys">${[1,2,3,4,5,6,7,8,9].map(i=>`<button data-a="key" data-v="${i}">${i}</button>`).join('')}<button data-a="key" data-v="-" aria-label="Switch plus or minus">±</button><button data-a="key" data-v="0">0</button><button data-a="key" data-v="<" aria-label="Backspace">⌫</button></div>`;
  const seven=c.filter(y=>/^\d+$/.test(y)).length===7&&g.help==='flip7';
- const nf=c.filter(Boolean).length;const hint=g.help==='nine'&&ent.mode==='cards'?(nf===8?'matching columns cancelled':`${8-nf} cards to go, column by column`):g.help==='skyjo'?(ent.mode==='cards'&&c.length?`${c.length} of up to 12 cards`:'before any doubling'):g.help==='left'?'cards left in stock pile':v.bust?'busted':g.help==='scatter'?'points for unique answers':seven?'includes 15 bonus':g.help==='crowns'?(rn<11?wild(rn)+' are wild':'points in hand'):'this round';
+ const nf=c.filter(Boolean).length;const hint=g.help==='nine'&&ent.mode==='cards'?(nf===8?'matching columns cancelled':`${8-nf} cards to go, column by column`):g.help==='rummi'?(ent.out===p.id&&!x?'called Rummikub':`points left on rack${c.length?`, ${c.length} ${c.length>1?'tiles':'tile'}`:''}`):g.help==='skyjo'?(ent.mode==='cards'&&c.length?`${c.length} of up to 12 cards`:'before any doubling'):g.help==='left'?'cards left in stock pile':v.bust?'busted':g.help==='scatter'?'points for unique answers':seven?'includes 15 bonus':g.help==='crowns'?(rn<11?wild(rn)+' are wild':'points in hand'):'this round';
  $('ent').innerHTML=`<div class="row sp" style="flex-wrap:nowrap"><h2>${ent.edit!=null?'Fix':'Score'} ${rd(g)} ${rn+1}</h2><button data-a="close">Close</button></div>
  <div id="turns">${g.players.map((q,i)=>{const w=val(g,q.id);return`<button data-a="turn" data-v="${q.id}" aria-pressed="${q.id===p.id}">${esc(q.n)}<b>${w==null?'–':w}</b></button>`}).join('')}</div>
  <div id="val"><div><b>${esc(p.n)}</b><div class="soft">${hint}</div></div><span class="num" aria-live="polite">${v.t==='-'?'-':x??0}</span></div>
- ${pad}${g.help==='skyjo'?`<button data-a="first" class="first" aria-pressed="${ent.out===p.id}">${ent.out===p.id?`${esc(p.n)} went out first`:'Went out first?'}</button>`:''}${hasCards?`<button data-a="mode" style="width:100%;margin-top:10px;background:none;color:var(--red)">${ent.mode==='cards'?'Type a total instead':g.help==='scatter'?'Tap a score instead':'Tap cards instead'}</button>`:''}
+ ${pad}${g.help==='skyjo'||g.help==='rummi'?`<button data-a="first" class="first" aria-pressed="${ent.out===p.id}">${g.help==='rummi'?(ent.out===p.id?`${esc(p.n)} won the round`:'Won the round?'):ent.out===p.id?`${esc(p.n)} went out first`:'Went out first?'}</button>`:''}${hasCards?`<button data-a="mode" style="width:100%;margin-top:10px;background:none;color:var(--red)">${ent.mode==='cards'?'Type a total instead':g.help==='scatter'?'Tap a score instead':'Tap cards instead'}</button>`:''}
  ${ent.err?`<p class="err" role="alert">${esc(ent.err)}</p>`:''}
  <div class="foot">${ent.edit!=null?`<button data-a="delround">Delete ${rd(g)}</button>`:lastP?`<button data-a="turn" data-v="${g.players[0].id}">Review</button>`:'<button data-a="saveround">Save '+rd(g)+'</button>'}${lastP||ent.edit!=null?'<button class="go" data-a="saveround">Save '+rd(g)+'</button>':'<button class="go" data-a="next">Next player</button>'}</div>`;
  const tb=$('turns'),on=tb.querySelector('[aria-pressed=true]');tb.scrollLeft=sx;if(on.offsetLeft<tb.scrollLeft||on.offsetLeft+on.offsetWidth>tb.scrollLeft+tb.clientWidth)tb.scrollLeft=on.offsetLeft-60;
@@ -369,6 +373,9 @@ function saveRound(){const g=games[ent.gid],s={},m=ent.v.cham;if(g.help==='cham'
  let dbl='';
  if(g.help==='skyjo'){const f=g.players.find(p=>p.id===ent.out);if(!f){ent.err='Pick the player who went out first, then tap “Went out first?”';return drawEnt()}
   const o={...s};if(s[f.id]>0&&g.players.some(p=>p!==f&&s[p.id]<=s[f.id])){o[f.id]*=2;dbl=`. ${f.n} doubled to ${o[f.id]}`}r={s:o,raw:s,out:f.id}}
+ if(g.help==='rummi'){const w=g.players.find(p=>p.id===ent.out);if(!w){ent.err='Pick who called Rummikub, then tap “Won the round?”. If the pool ran out, pick whoever has the fewest points left.';return drawEnt()}
+  const wv=s[w.id],lo=g.players.find(p=>p!==w&&s[p.id]<wv);if(lo){ent.err=`${lo.n} has fewer points left than ${w.n}. The lowest rack wins the round.`;return drawEnt()}
+  const o={};let pot=0;g.players.forEach(p=>{if(p!==w){o[p.id]=-(s[p.id]-wv);pot+=s[p.id]-wv}});o[w.id]=pot;r={s:o,raw:s,out:w.id}}
  const old=clone(g),n=ent.edit??g.rounds.length,ed=ent.edit!=null;g.rounds[n]=r;ent=null;$('ent').close();save(g);toast(`${Rd(g)} ${n+1} ${ed?'updated':'saved'}${dbl}`,()=>save({...old,at:g.at}));if(!ed)scrollTo({top:0})}
 function toast(m,fn){undo=fn;$('toast').hidden=false;$('toast').innerHTML=`<span>${esc(m)}</span>${fn?'<button data-a="undo">Undo</button>':''}`;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,fn?7000:2500)}
 
